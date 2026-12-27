@@ -52,17 +52,18 @@ $$('.kss-media-dialog').forEach(dialog=>{
  dialog.querySelectorAll('[data-close-media]').forEach(b=>b.addEventListener('click',()=>dialog.close()));
  dialog.addEventListener('close',()=>{document.body.classList.remove('kss-reviews-open');if(dialog.id==='kss-customerDialog')$('#kss-customerPlayer').replaceChildren();if(dialog.returnTrigger)dialog.returnTrigger.focus({preventScroll:true});});
 });
+function makeVideo(item,title){const v=document.createElement('video');v.src=item.mp4;if(item.kapak)v.poster=item.kapak;v.controls=true;v.autoplay=true;v.playsInline=true;v.preload='metadata';v.setAttribute('aria-label',title);return v;}
 function openMedia(dialog,trigger){dialog.returnTrigger=trigger;dialog.showModal();document.body.classList.add('kss-reviews-open');}
 function renderCustomerVideos(){
  if(VIDEOLAR.length<3)return;
  $('#kss-musteri-videolari').hidden=false;
- const holder=$('#kss-customerVideos');
+ const holder=$('#kss-customerVideos');if(VIDEOLAR.some(v=>v.mp4))holder.classList.add('kss-dikey');
  VIDEOLAR.forEach(item=>{
   const card=document.createElement('article');card.className='kss-customer-video-card';
   const cover=document.createElement('button');cover.type='button';cover.className='kss-video-cover';cover.setAttribute('aria-label',(item.ad?item.ad+' — ':'')+'Müşteri videosunu oynat');
-  const img=document.createElement('img');img.src='https://i.ytimg.com/vi/'+item.id+'/hqdefault.jpg';img.alt='Müşteri videosu kapağı';img.loading='lazy';
+  const img=document.createElement('img');img.src=item.mp4?item.kapak:'https://i.ytimg.com/vi/'+item.id+'/hqdefault.jpg';img.alt='Müşteri videosu kapağı';img.loading='lazy';
   const play=document.createElement('span');play.className='kss-play-icon';play.setAttribute('aria-hidden','true');cover.append(img,play);
-  cover.addEventListener('click',()=>{const title=item.ad||'Müşteri videosu';$('#kss-customerDialogTitle').textContent=title;$('#kss-customerPlayer').replaceChildren(makeYouTubeFrame(item.id,title));openMedia($('#kss-customerDialog'),cover);});
+  cover.addEventListener('click',()=>{const title=item.ad||'Müşteri videosu';$('#kss-customerDialogTitle').textContent=title;const player=$('#kss-customerPlayer');player.classList.toggle('kss-dikey',!!item.mp4);player.replaceChildren(item.mp4?makeVideo(item,title):makeYouTubeFrame(item.id,title));openMedia($('#kss-customerDialog'),cover);});
   card.append(cover);
   if(item.ad){const caption=document.createElement('p');caption.className='kss-customer-video-caption';caption.textContent=item.ad;card.append(caption);}
   holder.append(card);

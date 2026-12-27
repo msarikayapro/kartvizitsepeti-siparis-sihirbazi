@@ -4,8 +4,9 @@ window.KSS='VERSION';
 const CDN='https://d25tea7qfcsjlw.cloudfront.net/8299/';
 /* Galeri fotoğrafları sayfa gövdesinden okunur: <p class="stil-ks-sihirbaz-foto"><img src="..."><img src="..."></p> */
 const FOTO=Array.from(document.querySelectorAll('.stil-ks-sihirbaz-foto img')).map(i=>i.getAttribute('data-src')||i.src);
-/* Videolar sayfa gövdesindeki listeden okunur: <ul class="stil-ks-sihirbaz-video"><li><a href="https://youtu.be/KIMLIK">İşletme · Şehir</a></li></ul> */
-const VIDEOLAR=Array.from(document.querySelectorAll('.stil-ks-sihirbaz-video a')).map(a=>{const m=a.href.match(/(?:youtu\.be\/|[?&]v=|embed\/|shorts\/)([\w-]{11})/);return m&&{id:m[1],ad:a.textContent.trim()};}).filter(Boolean);
+/* Videolar sayfa gövdesindeki listeden okunur. YouTube: <ul class="stil-ks-sihirbaz-video"><li><a href="https://youtu.be/KIMLIK">İşletme · Şehir</a></li></ul>
+   Siteye yüklü mp4: <li><a href="https://.../video.mp4">İşletme · Şehir</a><img src="kapak.jpg"></li> (bağlantı metni "Müşteri videosu" ise alt yazı gösterilmez) */
+const VIDEOLAR=Array.from(document.querySelectorAll('.stil-ks-sihirbaz-video a')).map(a=>{const t=a.textContent.trim(),ad=t==='Müşteri videosu'?'':t,h=a.getAttribute('href')||'';if(/\.mp4(?:$|[?#])/i.test(h)){const g=(a.closest('li')||a.parentNode).querySelector('img');return{mp4:a.href,kapak:g?(g.getAttribute('data-src')||g.src):'',ad};}const m=a.href.match(/(?:youtu\.be\/|[?&]v=|embed\/|shorts\/)([\w-]{11})/);return m&&{id:m[1],ad};}).filter(Boolean);
 const KENAR=document.querySelector('.stil-ks-sihirbaz-kenar img');
 const stil=document.createElement('style');stil.id='kss-css';stil.textContent=CSS_METNI;document.head.appendChild(stil);
 const root=document.createElement('div');root.id='kss';root.innerHTML=SABLON;

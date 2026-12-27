@@ -402,3 +402,8 @@ to{transform:translateY(0)}
 }
 @media (max-width:430px){#kss#kss .kss-fast-link{margin:-14px -14px 14px;padding:10px 14px}
 }
+#kss#kss .kss-customer-videos.kss-dikey{--video-ratio:9 / 16}
+@media (max-width:849px){#kss#kss .kss-customer-videos.kss-dikey .kss-customer-video-card{flex-basis:46%}
+}
+#kss#kss .kss-video-frame video{display:block;width:100%;height:100%;object-fit:contain;background:#000}
+#kss#kss #kss-customerPlayer.kss-dikey{aspect-ratio:9/16;height:auto;width:min(100%,37vh,360px);align-self:center;flex:none;margin:0 auto;background:#000}

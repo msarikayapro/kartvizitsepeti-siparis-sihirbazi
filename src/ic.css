@@ -52,3 +52,9 @@ button{text-transform:none;letter-spacing:normal;color:inherit;margin:0}
 .fast-link{margin:-20px -20px 16px;padding:12px 20px;border-radius:11px 11px 0 0}
 @media(min-width:850px){.fast-link{margin:-26px -26px 18px;padding:13px 26px}}
 @media(max-width:430px){.fast-link{margin:-14px -14px 14px;padding:10px 14px}}
+
+/* 1.3.0 — siteye yüklü dikey (9:16) müşteri videoları */
+.customer-videos.dikey{--video-ratio:9 / 16}
+@media(max-width:849px){.customer-videos.dikey .customer-video-card{flex-basis:46%}}
+.video-frame video{display:block;width:100%;height:100%;object-fit:contain;background:#000}
+#kss-customerPlayer.dikey{aspect-ratio:9 / 16;height:auto;width:min(100%,37vh,360px);align-self:center;flex:none;margin:0 auto;background:#000}
