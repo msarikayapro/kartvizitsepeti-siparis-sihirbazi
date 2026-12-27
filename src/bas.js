@@ -2,6 +2,8 @@ const yer=document.querySelector('.stil-ks-sihirbaz-yer');
 if(!yer||window.KSS)return;
 window.KSS='VERSION';
 const CDN='https://d25tea7qfcsjlw.cloudfront.net/8299/';
+/* Galeri fotoğrafları sayfa gövdesinden okunur: <p class="stil-ks-sihirbaz-foto"><img src="..."><img src="..."></p> */
+const FOTO=Array.from(document.querySelectorAll('.stil-ks-sihirbaz-foto img')).map(i=>i.getAttribute('data-src')||i.src);
 /* Videolar sayfa gövdesindeki listeden okunur: <ul class="stil-ks-sihirbaz-video"><li><a href="https://youtu.be/KIMLIK">İşletme · Şehir</a></li></ul> */
 const VIDEOLAR=Array.from(document.querySelectorAll('.stil-ks-sihirbaz-video a')).map(a=>{const m=a.href.match(/(?:youtu\.be\/|[?&]v=|embed\/|shorts\/)([\w-]{11})/);return m&&{id:m[1],ad:a.textContent.trim()};}).filter(Boolean);
 const KENAR=document.querySelector('.stil-ks-sihirbaz-kenar img');

@@ -5,7 +5,7 @@ function tasarimlar(sek){
  return sek==='Tüm sektörler'?SEKTORLER.map(s=>hepsi(s)[0]):hepsi(SEKTORLER.find(s=>s[0]===sek));
 }
 
-const photos=Array.from({length:7},(_,i)=>CDN+'modul/280194/b'+(212588+i)+'.jpg');
+const photos=FOTO.length>1?FOTO:Array.from({length:7},(_,i)=>CDN+'modul/280194/b'+(212588+i)+'.jpg');
 const quantities=[250,500,1000,2000,3000,4000,5000,6000,7000,8000,9000,10000], fmt=n=>n.toLocaleString('tr-TR');
 const state={step:1,maxStep:1,finish:'parlak',qty:2,design:'ucretsiz',code:null,qr:false,fast:false,sector:'Tüm sektörler',photo:0,product:0};
 const products=[['350 gr Ekonomik','Çok kart dağıtanlar ve bütçesini korumak isteyenler için','Parlak ya da mat selefon','Düz kesim','5 iş günü'],['700 gr Kabartmalı','Logosunu öne çıkarmak isteyenler için','Mat zemin, kabartma lak','Oval kesim','5 iş günü'],['800 gr Kabartmalı','En kalın kartı isteyenler için','Mat zemin, kabartma lak','Oval kesim','10 iş günü']];

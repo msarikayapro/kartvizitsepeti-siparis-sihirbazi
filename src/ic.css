@@ -11,3 +11,5 @@ b,strong{font-weight:800;color:inherit}
 ul,ol,li{list-style:none}
 button{text-transform:none;letter-spacing:normal;color:inherit;margin:0}
 .primary,.primary:hover{color:#1F1F1F}
+.call-line{text-align:center;margin-top:12px;line-height:1.5}
+.call-line a{display:inline-block;padding:10px 4px}

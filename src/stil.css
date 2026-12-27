@@ -360,3 +360,5 @@ to{transform:translateY(0)}
 #kss#kss ul,#kss#kss ol,#kss#kss li{list-style:none}
 #kss#kss button{text-transform:none;letter-spacing:normal;color:inherit;margin:0}
 #kss#kss .kss-primary,#kss#kss .kss-primary:hover{color:#1F1F1F}
+#kss#kss .kss-call-line{text-align:center;margin-top:12px;line-height:1.5}
+#kss#kss .kss-call-line a{display:inline-block;padding:10px 4px}
