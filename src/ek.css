@@ -1,0 +1,5 @@
+/* sayfaya özel, kapsam dışı kurallar: yalnız sihirbaz yüklenince eklenir */
+@media(max-width:849px){
+.ksi-bar,.ksi-fab,#m476723{display:none!important}
+body.ksi-body{padding-bottom:86px!important}
+}
