@@ -1,0 +1,15 @@
+b,strong{font-weight:800;color:inherit}
+.fixedbar{z-index:900!important}
+.edge-photo img{height:auto;border-radius:12px}
+.example img{height:auto!important;aspect-ratio:913/850}
+.example-info b{display:block}
+.sector-link{display:inline-block;margin-top:14px}
+.reference-fact a{display:block;width:100%;text-decoration:none}
+.google-review-card{display:block!important}
+.google-review-card b{display:block;font-weight:700;color:#202124}
+.google-date{color:#5F6368;font-size:13px;margin-left:8px}
+ul,ol,li{list-style:none}
+button{text-transform:none;letter-spacing:normal;color:inherit;margin:0}
+.primary,.primary:hover{color:#1F1F1F}
+.call-line{text-align:center;margin-top:12px;line-height:1.5}
+.call-line a{display:inline-block;padding:10px 4px}
