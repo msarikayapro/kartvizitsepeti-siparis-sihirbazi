@@ -8,7 +8,7 @@ Sayfa gövdesine işaret öğesi konur; betik onun yerine sayfayı basar:
 
 ```html
 <p class="stil-ks-sihirbaz-yer">Betik yüklenmezse görünecek kısa metin</p>
-<script src="https://cdn.jsdelivr.net/gh/msarikayapro/kartvizitsepeti-siparis-sihirbazi@1.1.0/dist/kss.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/msarikayapro/kartvizitsepeti-siparis-sihirbazi@1.2.0/dist/kss.min.js"></script>
 ```
 
 İsteğe bağlı içerik (yine sayfa gövdesinde):
